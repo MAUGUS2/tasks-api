@@ -188,11 +188,11 @@ mysql -u tasksuser -ptaskspass -e "USE tasksdb; SHOW TABLES;"
 
 1. **Clone Repository:**
 ```bash
-git clone https://github.com/YOUR_USERNAME/tasks-api.git
+git clone https://github.com/MAUGUS2/tasks-api.git
 cd tasks-api
 ```
 
-   > Replace `YOUR_USERNAME` with your actual GitHub username
+   > Replace `MAUGUS2` with your actual GitHub username
 
 2. **Build Project:**
 ```bash
@@ -396,7 +396,7 @@ For experienced developers who want to get started immediately:
 
 ```bash
 # Prerequisites: Java 17+, Maven 3.9+, MySQL 8.0+
-git clone https://github.com/YOUR_USERNAME/tasks-api.git
+git clone https://github.com/MAUGUS2/tasks-api.git
 cd tasks-api
 
 # Database setup

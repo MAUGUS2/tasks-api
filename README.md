@@ -48,16 +48,23 @@ A robust, production-ready REST API designed for efficient task management opera
 
 ## 📊 API Architecture
 
-```mermaid
-graph TB
-    A[Client Request] --> B[TaskController]
-    B --> C[TaskRepository]
-    C --> D[Task Entity]
-    D --> E[MySQL Database]
-    
-    B --> F[Validation Layer]
-    F --> G[Response Handler]
-    G --> H[JSON Response]
+```
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Client        │───▶│  TaskController │───▶│  TaskRepository │
+│  (Postman/cURL) │    │   @RestController│    │   @Repository   │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+                                │                        │
+                                ▼                        ▼
+                       ┌─────────────────┐    ┌─────────────────┐
+                       │  Validation     │    │   Task Entity   │
+                       │  @NotBlank      │    │   @Entity       │
+                       └─────────────────┘    └─────────────────┘
+                                                        │
+                                                        ▼
+                                               ┌─────────────────┐
+                                               │  MySQL Database │
+                                               │   (tasksdb)     │
+                                               └─────────────────┘
 ```
 
 ---
@@ -184,6 +191,8 @@ mysql -u tasksuser -ptaskspass -e "USE tasksdb; SHOW TABLES;"
 git clone https://github.com/YOUR_USERNAME/tasks-api.git
 cd tasks-api
 ```
+
+   > Replace `YOUR_USERNAME` with your actual GitHub username
 
 2. **Build Project:**
 ```bash
@@ -323,13 +332,13 @@ mvn javadoc:javadoc
 ### Production Deployment
 ```bash
 # Create production JAR
-mvn clean package -Pprod
+mvn clean package
 
 # Run production application
 java -jar target/tasks.api-0.0.1-SNAPSHOT.jar
 
-# With custom port
-java -jar target/tasks.api-0.0.1-SNAPSHOT.jar --server.port=8081
+# With custom port and profile
+java -jar target/tasks.api-0.0.1-SNAPSHOT.jar --server.port=8081 --spring.profiles.active=prod
 ```
 
 ---
@@ -381,6 +390,76 @@ java -jar target/tasks.api-0.0.1-SNAPSHOT.jar --server.port=8081
 
 ---
 
+## ⚡ Quick Start (TL;DR)
+
+For experienced developers who want to get started immediately:
+
+```bash
+# Prerequisites: Java 17+, Maven 3.9+, MySQL 8.0+
+git clone https://github.com/YOUR_USERNAME/tasks-api.git
+cd tasks-api
+
+# Database setup
+mysql -u root -p -e "CREATE DATABASE tasksdb; CREATE USER 'tasksuser'@'localhost' IDENTIFIED BY 'taskspass'; GRANT ALL PRIVILEGES ON tasksdb.* TO 'tasksuser'@'localhost'; FLUSH PRIVILEGES;"
+
+# Run application
+mvn spring-boot:run
+
+# Test API
+curl http://localhost:8080/tasks
+curl -X POST http://localhost:8080/tasks -H "Content-Type: application/json" -d '{"nome":"Test Task","responsavel":"Developer"}'
+```
+
+---
+
+## 🔧 Troubleshooting
+
+### Common Issues and Solutions
+
+#### 🚫 **Port 8080 already in use**
+```bash
+# Find process using port 8080
+lsof -i :8080
+
+# Kill the process (replace PID)
+kill -9 <PID>
+
+# Or use different port
+mvn spring-boot:run -Dserver.port=8081
+```
+
+#### 🗄️ **Database connection issues**
+```bash
+# Test MySQL connection
+mysql -u tasksuser -ptaskspass -e "USE tasksdb; SHOW TABLES;"
+
+# Check MySQL service status (macOS)
+brew services list | grep mysql
+
+# Start MySQL service
+brew services start mysql
+```
+
+#### 🔨 **Maven compilation errors**
+```bash
+# Clean and refresh dependencies
+mvn clean install -U
+
+# Skip tests if needed
+mvn clean compile -DskipTests
+```
+
+#### ☕ **Java version issues**
+```bash
+# Check Java version
+java -version
+
+# Set JAVA_HOME if needed
+export JAVA_HOME=/path/to/java17
+```
+
+---
+
 ## 🔒 Security Notes
 
 - Input validation prevents SQL injection
@@ -420,15 +499,9 @@ This project is developed for educational purposes as part of the Web Developmen
 ## 👨‍💻 Author
 
 **Matheus Augusto**  
-🎓 Computer Science Student  
+🎓 Software Engineering Student  
 📧 Academic Project - Web Development Back End  
-📅 2025  
-
-### Academic Context
-- **Institution:** [Your University Name]
-- **Course:** Web Development - Back End
-- **Semester:** 2025.1
-- **Professor:** [Professor Name]
+📅 2025
 
 ---
 
